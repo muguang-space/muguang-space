@@ -721,6 +721,8 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="./carbon-engineering.css">
+    <script src="./carbon-engineering.js" defer></script>
 </head>
 
 <body>
@@ -735,6 +737,7 @@
             <a href="#advantages">服務優勢</a>
             <a href="#video-showcase">動態導覽</a>
             <a href="#portfolio">精選作品展示</a>
+            <a href="#carbon-engineering">碳纖維工程</a>
             <a href="#process">服務流程</a>
             <a href="#contact" class="btn-nav">預約諮詢</a>
         </nav>
@@ -750,6 +753,8 @@
             <a href="#portfolio" class="btn-secondary">瀏覽精選作品</a>
         </div>
     </section>
+
+    <div class="carbon-mobile-nav"><a href="#carbon-engineering">瀏覽老屋碳纖維結構補強</a></div>
 
     <section id="about">
         <div class="about-grid">
@@ -1075,6 +1080,53 @@
             </div>
         </div>
 
+    </section>
+
+    <section class="carbon-section" id="carbon-engineering" aria-labelledby="carbon-title">
+        <div class="carbon-intro">
+            <p class="carbon-kicker">老屋工程專區</p>
+            <h2 id="carbon-title">老屋碳纖維結構補強</h2>
+            <p>碳纖維工程可依案場條件用於樓板、樑體等部位。本區呈現服務項目與實際施工紀錄，讓您了解不同工程的施作範圍。</p>
+            <p class="carbon-note">個別案場是否適用及施作範圍，須由合格專業人員依現場條件評估。施工照片和影片僅供案例參考，不代表結構安全認定。</p>
+            <a class="btn-primary carbon-consult" href="#contact">諮詢碳纖維工程</a>
+        </div>
+
+        <ul class="carbon-services" aria-label="施工項目">
+            <li><h3>天花板及樓板補強</h3><p>記錄樓板相關補強作業與施作部位。</p></li>
+            <li><h3>樑體碳纖維補強</h3><p>呈現樑體碳纖維施作的現場紀錄。</p></li>
+            <li><h3>地面碳纖維施作</h3><p>收錄地面相關工程與處理範圍。</p></li>
+            <li><h3>施工過程紀錄</h3><p>依案場呈現不同作業階段，便於對照。</p></li>
+        </ul>
+
+        <p class="carbon-empty" id="carbon-case-status" role="status">目前尚無公開工程案例。</p>
+
+        <div class="carbon-gallery" data-carbon-gallery="image" aria-labelledby="carbon-photo-heading" hidden>
+            <h3 id="carbon-photo-heading">工程案例照片</h3>
+            <div class="carbon-stage">
+                <img class="carbon-main" alt="" decoding="async" loading="lazy">
+                <p class="carbon-file-error" hidden>此照片暫時無法顯示。</p>
+            </div>
+            <div class="carbon-meta" aria-live="polite" aria-atomic="true"></div>
+            <div class="carbon-picker" hidden>
+                <button class="carbon-arrow" type="button" data-direction="-1" aria-label="上一張工程照片" aria-controls="carbon-photo-thumbnails">‹</button>
+                <ol class="carbon-thumbnails" id="carbon-photo-thumbnails" aria-label="工程照片縮圖"></ol>
+                <button class="carbon-arrow" type="button" data-direction="1" aria-label="下一張工程照片" aria-controls="carbon-photo-thumbnails">›</button>
+            </div>
+        </div>
+
+        <div class="carbon-gallery" data-carbon-gallery="video" aria-labelledby="carbon-video-heading" hidden>
+            <h3 id="carbon-video-heading">工程紀錄影片</h3>
+            <div class="carbon-stage">
+                <video class="carbon-main" controls playsinline preload="none" aria-label="工程紀錄影片"></video>
+                <p class="carbon-file-error" hidden>此影片暫時無法播放。</p>
+            </div>
+            <div class="carbon-meta" aria-live="polite" aria-atomic="true"></div>
+            <div class="carbon-picker" hidden>
+                <button class="carbon-arrow" type="button" data-direction="-1" aria-label="上一支工程影片" aria-controls="carbon-video-thumbnails">‹</button>
+                <ol class="carbon-thumbnails" id="carbon-video-thumbnails" aria-label="工程影片封面縮圖"></ol>
+                <button class="carbon-arrow" type="button" data-direction="1" aria-label="下一支工程影片" aria-controls="carbon-video-thumbnails">›</button>
+            </div>
+        </div>
     </section>
 
     <section id="process">
