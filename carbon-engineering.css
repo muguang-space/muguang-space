@@ -1,0 +1,177 @@
+.carbon-mobile-nav { display: none; }
+@media (max-width: 768px) {
+    .carbon-mobile-nav {
+        display: block;
+        padding: 12px 16px;
+        text-align: center;
+        background: var(--accent-light);
+    }
+    .carbon-mobile-nav a {
+        color: #403025;
+        text-decoration: underline;
+        text-underline-offset: .24em;
+    }
+}
+
+.carbon-section {
+    background: var(--accent-light);
+    scroll-margin-top: 80px;
+}
+
+.carbon-section [hidden] { display: none !important; }
+
+.carbon-intro, .carbon-services, .carbon-gallery, .carbon-empty {
+    max-width: 1080px;
+    margin-inline: auto;
+}
+
+.carbon-intro { text-align: center; }
+.carbon-intro h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.3; }
+.carbon-intro > p { max-width: 52ch; margin: 12px auto; }
+.carbon-intro .carbon-kicker { font-weight: 700; color: #755b45; letter-spacing: .12em; }
+.carbon-intro .carbon-note { color: var(--text-muted); font-size: .95rem; }
+.carbon-intro .carbon-consult { margin-top: 6px; color: white; background: var(--primary-color); }
+.carbon-intro .carbon-consult:hover { background: #755b45; }
+
+.carbon-services {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 32px;
+    list-style: none;
+}
+
+.carbon-services li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.carbon-services h3 { font-size: 1rem; line-height: 1.5; }
+.carbon-services p { font-size: .9rem; color: var(--text-muted); margin-top: 6px; }
+
+.carbon-empty, .carbon-gallery { margin-top: 30px; }
+.carbon-empty { color: var(--text-muted); text-align: center; }
+.carbon-gallery {
+    min-width: 0;
+    padding: clamp(12px, 3vw, 24px);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: var(--card-shadow);
+}
+
+.carbon-gallery > h3 { margin-bottom: 10px; }
+.carbon-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #271f1a;
+}
+
+.carbon-main {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    color: #fff;
+}
+
+.carbon-file-error {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    color: #fff;
+    background: #271f1a;
+    pointer-events: none;
+    text-align: center;
+}
+
+.carbon-meta { padding-block: 12px; overflow-wrap: anywhere; }
+.carbon-meta h4 { font-size: 1.1rem; line-height: 1.5; }
+.carbon-context, .carbon-description { font-size: .95rem; color: var(--text-muted); }
+.carbon-description { white-space: pre-line; }
+
+.carbon-picker {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+}
+
+.carbon-thumbnails {
+    min-width: 0;
+    overflow-x: auto;
+    display: flex;
+    align-items: stretch;
+    gap: 9px;
+    scrollbar-color: #a38264 #f4efeb;
+    scroll-snap-type: x proximity;
+    list-style: none;
+    padding: 4px;
+}
+
+.carbon-thumbnails li { flex: 0 0 clamp(103px, 15vw, 160px); scroll-snap-align: start; }
+.carbon-thumb, .carbon-arrow {
+    border: 1px solid #d6c9bf;
+    border-radius: 8px;
+    color: var(--text-dark);
+    background: var(--bg-light);
+    font: inherit;
+    cursor: pointer;
+}
+
+.carbon-thumb {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    text-align: left;
+    border-width: 2px;
+    overflow: hidden;
+}
+
+.carbon-thumb[aria-pressed="true"] { border-color: #755b45; }
+.carbon-thumb img, .carbon-thumb-placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #e9dfd5;
+}
+.carbon-thumb-placeholder {
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+}
+.carbon-thumb-title {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    padding: 4px 6px;
+    font-size: .78rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.carbon-arrow {
+    width: 42px;
+    height: 42px;
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+.carbon-arrow:disabled { opacity: .45; cursor: default; }
+.carbon-section :focus-visible, .carbon-mobile-nav a:focus-visible { outline: 2px solid #765c45; outline-offset: 2px; }
+
+@media (max-width: 920px) {
+    .carbon-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+    .carbon-picker { display: block; }
+    .carbon-arrow { display: none; }
+}
