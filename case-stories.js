@@ -110,6 +110,20 @@
         const directory = panel.querySelector('.case-grid');
         entries.forEach(item => render(item, directory, catalogue));
         panel.hidden = false;
+        if (category === '店面案例') {
+          const serviceLink = document.querySelector('[data-service-shop]');
+          if (serviceLink) {
+            const featured = entries[0];
+            const cover = featured.images.find(row => row.is_cover) || featured.images[0];
+            const image = picture(cover);
+            image.className = 'site-service-photo';
+            image.width = 480;
+            image.height = 300;
+            image.addEventListener('error', () => image.remove(), { once: true });
+            serviceLink.href = '#shop-stories';
+            serviceLink.prepend(image);
+          }
+        }
       }
       root.hidden = false;
       jump.hidden = false;
