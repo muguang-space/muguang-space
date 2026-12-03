@@ -123,3 +123,24 @@ main > section[id] { scroll-margin-top: 100px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Keep the two services equally visible. Once visitors reach the carbon section,
+   the introduction sits beside the service scope; media stays single-column below. */
+#carbon-engineering .carbon-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr);
+  gap: clamp(22px, 4.5vw, 58px);
+  align-items: center;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+#carbon-engineering .carbon-intro { max-width: none; margin: 0; text-align: left; }
+#carbon-engineering .carbon-intro > p { margin-inline: 0; }
+#carbon-engineering .carbon-services {
+  margin: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#carbon-engineering .carbon-services li { min-width: 0; }
+@media (max-width: 720px) {
+  #carbon-engineering .carbon-overview { grid-template-columns: minmax(0, 1fr); }
+}
