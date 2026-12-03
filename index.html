@@ -615,81 +615,6 @@
             color: var(--text-muted);
         }
 
-        .contact-container {
-            background: var(--white);
-            border-radius: 16px;
-            padding: 50px;
-            box-shadow: var(--card-shadow);
-            max-width: 850px;
-            margin: 0 auto;
-            border: 1px solid rgba(0,0,0,.03);
-        }
-
-        .contact-content-center {
-            text-align: center;
-        }
-
-        .contact-content-center h2 {
-            font-size: 2rem;
-            margin-bottom: 15px;
-            color: var(--primary-color);
-        }
-
-        .contact-content-center p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            margin-bottom: 35px;
-        }
-
-        .contact-grid-info {
-            display: grid;
-            grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-            gap: 20px;
-            text-align: left;
-            background: var(--bg-light);
-            padding: 30px;
-            border-radius: 12px;
-            margin-bottom: 35px;
-        }
-
-        .contact-detail-item {
-            margin-bottom: 12px;
-        }
-
-        .contact-detail-item strong {
-            display: block;
-            font-size: .85rem;
-            color: var(--text-muted);
-            margin-bottom: 2px;
-        }
-
-        .contact-detail-item span {
-            font-size: 1rem;
-            color: var(--primary-color);
-            font-weight: 600;
-        }
-
-        .contact-actions {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        /* 自訂展開式諮詢表單 */
-        .consult-toggle { border: 0; cursor: pointer; font: inherit; }
-        .consult-form { max-width: 680px; margin: 28px auto 0; padding: 28px; background: var(--bg-light); border-radius: 12px; text-align: left; }
-        .consult-form[hidden] { display: none !important; }
-        .consult-form .form-field { margin-bottom: 18px; }
-        .consult-form label { display: block; margin-bottom: 7px; color: var(--primary-color); font-weight: 600; }
-        .consult-form input, .consult-form textarea, .consult-form select { width: 100%; padding: 12px 14px; border: 1px solid #D8D0C9; border-radius: 6px; background: #fff; color: var(--text-dark); font: inherit; }
-        .consult-form textarea { min-height: 120px; resize: vertical; }
-        .consult-form input:focus, .consult-form textarea:focus, .consult-form select:focus { outline: 2px solid var(--accent-color); outline-offset: 1px; }
-        .consult-form .required-mark { color: #A33; }
-        .consult-form .form-submit { width: 100%; border: 0; cursor: pointer; font: inherit; }
-        .consult-form .form-note { margin-top: 14px; color: var(--text-muted); font-size: .88rem; }
-        @media (max-width: 768px) { .consult-form { padding: 20px 16px; } }
-
         footer {
             background-color: var(--primary-color);
             color: rgba(255,255,255,.7);
@@ -707,42 +632,34 @@
                 font-size: 2.2rem;
             }
 
-            nav {
-                display: none;
-            }
 
-            .contact-actions {
-                flex-direction: column;
-                gap: 12px;
-            }
 
-            .contact-actions a {
-                width: 100%;
-            }
         }
     </style>
     <link rel="stylesheet" href="./carbon-engineering.css">
+    <link rel="stylesheet" href="./site-refresh.css">
+    <link rel="stylesheet" href="./inquiry.css">
+    <script src="./inquiry.js" defer></script>
     <script src="./carbon-engineering.js" defer></script>
 </head>
 
-<body>
+<body id="site-top">
+    <a href="#main-content" class="site-skip">跳到主要內容</a>
 
-    <header>
-        <div class="logo">
-            沐光方寸 <span>Space Renovation</span>
-        </div>
-
-        <nav>
-            <a href="#about">關於我們</a>
-            <a href="#advantages">服務優勢</a>
-            <a href="#video-showcase">動態導覽</a>
-            <a href="#portfolio">精選作品展示</a>
+    <header class="site-header">
+        <a href="#site-top" class="logo" aria-label="沐光方寸空間工程，回首頁">
+            沐光方寸空間工程 <span>MU GUANG SPACE</span>
+        </a>
+        <nav aria-label="網站導覽">
+            <a href="#services">工程服務</a>
+            <a href="#portfolio">裝修案例</a>
             <a href="#carbon-engineering">碳纖維工程</a>
-            <a href="#process">服務流程</a>
-            <a href="#contact" class="btn-nav">預約諮詢</a>
+            <a class="site-nav-extra" href="#process">服務流程</a>
+            <a href="#contact" class="btn-nav">工程諮詢</a>
         </nav>
     </header>
 
+    <main id="main-content" tabindex="-1">
     <section class="hero">
         <div class="sub-tag">老屋翻新．新宅改造．光影重塑專家</div>
         <h1>沐光而生，方寸至美</h1>
@@ -754,14 +671,29 @@
         </div>
     </section>
 
-    <div class="carbon-mobile-nav"><a href="#carbon-engineering">瀏覽老屋碳纖維結構補強</a></div>
+    <section class="site-services" id="services" aria-labelledby="site-services-title">
+        <span class="site-section-label">Services</span>
+        <h2 id="site-services-title">從空間翻新，到結構補強</h2>
+        <ul class="site-service-grid">
+            <li><a href="#portfolio">
+                <strong>室內裝修與統包</strong>
+                <p>老屋翻新、新宅改造，從格局、採光到收納與施工。</p>
+                <span class="site-service-arrow" aria-hidden="true">›</span>
+            </a></li>
+            <li><a href="#carbon-engineering">
+                <strong>老屋碳纖維結構補強</strong>
+                <p>認識樓板、樑體及地面的工程服務與施工紀錄。</p>
+                <span class="site-service-arrow" aria-hidden="true">›</span>
+            </a></li>
+        </ul>
+    </section>
 
     <section id="about">
         <div class="about-grid">
 
             <div class="about-content">
                 <div class="sub-tag" style="color:var(--accent-color);font-weight:600;font-size:.85rem;margin-bottom:10px;">
-                    ABOUT MU GUANG FANG CUN
+                    關於沐光方寸
                 </div>
 
                 <h2>方寸之間，盡顯巧思；<br>引光入室，煥新生活。</h2>
@@ -777,8 +709,8 @@
                     </div>
 
                     <div class="highlight-card">
-                        <h4>完全透明工程報價</h4>
-                        <p>無隱藏費用，標準模組化</p>
+                        <h4>報價與工項說明</h4>
+                        <p>施工前先確認項目與範圍</p>
                     </div>
                 </div>
             </div>
@@ -798,7 +730,7 @@
             <div class="sub-tag" style="color:var(--accent-color);font-weight:600;font-size:.85rem;">
                 CORE ADVANTAGES
             </div>
-            <h2>核心優勢，嚴謹守護您的家</h2>
+            <h2>我們重視的三件事</h2>
             <p style="color:var(--text-muted);margin-top:8px;">
                 專攻老屋、新宅改造難題，從採光格局到收納與施工管理，提供一站式安心統包。
             </p>
@@ -807,44 +739,27 @@
         <div class="advantages-grid">
 
             <div class="adv-card">
-                <div class="adv-icon">☀️</div>
-                <h3>光影與採光格局優化</h3>
-                <p>打破長型老屋或多餘隔間的壓迫感，重新調校動線，精準引自然光滲透至每個空間角落。</p>
+                <div class="adv-icon" aria-hidden="true">01</div>
+                <h3>採光與動線</h3>
+                <p>依現有格局、開窗與生活習慣，討論通行路徑和採光如何改善。</p>
                 <span class="adv-tag">通透開闊 ‧ 順暢動線</span>
             </div>
 
             <div class="adv-card">
-                <div class="adv-icon">📦</div>
-                <h3>極致收納與方寸活用</h3>
-                <p>針對新宅空間需求整合客製化系統櫃體，極致運用每一吋坪數，讓小空間放大雙倍視覺感。</p>
+                <div class="adv-icon" aria-hidden="true">02</div>
+                <h3>收納與空間運用</h3>
+                <p>從日常使用出發，安排櫃體、留白與好拿好放的收納位置。</p>
                 <span class="adv-tag">空間活用 ‧ 視覺放大</span>
             </div>
 
             <div class="adv-card">
-                <div class="adv-icon">📄</div>
-                <h3>透明工程與嚴謹統包</h3>
-                <p>施工進度全程線上回報，標準化工法與驗收規範，絕不惡意加價，給業主最紮實的售後保固。</p>
+                <div class="adv-icon" aria-hidden="true">03</div>
+                <h3>工項與施工管理</h3>
+                <p>施工前確認範圍與項目；有變更時先溝通，再按約定進度施工與驗收。</p>
                 <span class="adv-tag">專人監工 ‧ 品質保障</span>
             </div>
 
         </div>
-    </section>
-
-    <section id="video-showcase" style="padding-top:20px;">
-        <div class="section-header">
-            <div class="sub-tag" style="color:var(--accent-color);font-weight:600;font-size:.85rem;">
-                REAL-TIME VIDEO TOUR
-            </div>
-            <h2>現場工程實況與空間全景動態導覽</h2>
-            <p style="color:var(--text-muted);margin-top:8px;">
-                收錄現場施工紀錄與完工空間導覽，影片內容由網站管理後台更新。
-            </p>
-        </div>
-        <div id="public-video-gallery" class="video-gallery-grid"
-             aria-live="polite" aria-busy="true"></div>
-        <p id="public-video-status" class="video-gallery-status" role="status">
-            正在載入最新影片…
-        </p>
     </section>
 
     <section id="portfolio">
@@ -854,7 +769,7 @@
                 RENOVATION PORTFOLIO
             </div>
 
-            <h2>精選室內空間作品展示</h2>
+            <h2>室內裝修案例</h2>
             <p style="color:var(--text-muted);margin-top:8px;">
                 點擊縮圖可切換不同拍攝角度與介紹，點擊大圖可放大觀看高清細節與專屬說明。
             </p>
@@ -1082,6 +997,23 @@
 
     </section>
 
+    <section id="video-showcase">
+        <div class="section-header">
+            <div class="sub-tag" style="color:var(--accent-color);font-weight:600;font-size:.85rem;">
+                REAL-TIME VIDEO TOUR
+            </div>
+            <h2>工程紀錄與完工導覽</h2>
+            <p style="color:var(--text-muted);margin-top:8px;">
+                用影片看看施工現場，以及完工後的空間。
+            </p>
+        </div>
+        <div id="public-video-gallery" class="video-gallery-grid"
+             aria-live="polite" aria-busy="true"></div>
+        <p id="public-video-status" class="video-gallery-status" role="status">
+            正在載入最新影片…
+        </p>
+    </section>
+
     <section class="carbon-section" id="carbon-engineering" aria-labelledby="carbon-title">
         <div class="carbon-intro">
             <p class="carbon-kicker">老屋工程專區</p>
@@ -1135,9 +1067,9 @@
                 SERVICE PROCESS
             </div>
 
-            <h2>透明流暢的服務流程</h2>
+            <h2>從諮詢到驗收</h2>
             <p style="color:var(--text-muted);margin-top:8px;">
-                從溝通需求到驗收交屋，每個階段都由工程團隊全程掌握進度與施工品質。
+                先釐清需求與屋況，再確認工項、預算與施工安排。
             </p>
         </div>
 
@@ -1146,13 +1078,13 @@
             <div class="process-step">
                 <div class="step-num">01</div>
                 <h3>諮詢溝通</h3>
-                <p>免費初步諮詢與預算了解</p>
+                <p>先聊需求、位置與預算方向</p>
             </div>
 
             <div class="process-step">
                 <div class="step-num">02</div>
                 <h3>現場丈量</h3>
-                <p>屋況深度健康檢查</p>
+                <p>依現場條件確認尺寸與屋況</p>
             </div>
 
             <div class="process-step">
@@ -1164,7 +1096,7 @@
             <div class="process-step">
                 <div class="step-num">04</div>
                 <h3>報價簽約</h3>
-                <p>報價透明公開無隱藏</p>
+                <p>確認工項、費用與施工約定</p>
             </div>
 
             <div class="process-step">
@@ -1182,91 +1114,61 @@
         </div>
     </section>
 
-    <section id="contact">
-        <div class="contact-container">
-            <div class="contact-content-center">
-
-                <div class="sub-tag" style="color:var(--accent-color);font-weight:600;font-size:.85rem;margin-bottom:5px;">
-                    BOOK A CONSULTATION
+    <section id="contact" class="mg-inquiry" aria-labelledby="inquiry-title">
+        <div class="inquiry-wrap">
+            <div class="inquiry-grid">
+                <div class="inquiry-intro">
+                    <p class="inquiry-kicker">沐光方寸空間工程 <span aria-hidden="true"> / </span> 預約諮詢</p>
+                    <h2 id="inquiry-title">先聊聊您的工程需求</h2>
+                    <p class="inquiry-lead">不論是老屋翻新、新宅裝修，還是碳纖維結構補強，都可以先說明案場的現況與想處理的問題，作為後續討論的起點。</p>
+                    <dl class="inquiry-contact-info">
+                        <div>
+                            <dt>聯絡時間</dt>
+                            <dd>週一至週六 09:00–18:00（預約制）</dd>
+                        </div>
+                        <div>
+                            <dt>諮詢 LINE ID</dt>
+                            <dd>coolbear761015</dd>
+                        </div>
+                        <div>
+                            <dt>公司地址</dt>
+                            <dd>桃園市楊梅區永美路445巷122弄8號</dd>
+                        </div>
+                    </dl>
                 </div>
-
-                <h2>開啟您的老屋與新宅煥新之旅</h2>
-                <p>歡迎聯繫我們，填寫表單或透過 LINE 安排現場丈量與需求討論。</p>
-
-                <div class="contact-grid-info">
-
-                    <div class="contact-detail-item">
-                        <strong>營業項目</strong>
-                        <span>室內裝修業／空間裝修統包工程</span>
-                    </div>
-
-                    <div class="contact-detail-item">
-                        <strong>諮詢 LINE ID</strong>
-                        <span>coolbear761015</span>
-                    </div>
-
-                    <div class="contact-detail-item">
-                        <strong>公司地址</strong>
-                        <span>桃園市楊梅區永美路445巷122弄8號</span>
-                    </div>
-
-                    <div class="contact-detail-item">
-                        <strong>營業時間</strong>
-                        <span>週一至週六 09:00 - 18:00（預約制）</span>
-                    </div>
-
+                <div class="inquiry-prep">
+                    <h3>諮詢前，可以先想這三件事</h3>
+                    <ol class="inquiry-checklist">
+                        <li><strong>案場在哪裡？</strong><span>先確認縣市、行政區及空間現況。</span></li>
+                        <li><strong>最想處理什麼？</strong><span>簡單說明工程類型與目前遇到的問題。</span></li>
+                        <li><strong>預算與時間怎麼安排？</strong><span>有初步範圍即可，還不確定也可以先聊聊。</span></li>
+                    </ol>
                 </div>
-
-                <div class="contact-actions">
-                    <button type="button" id="consult-form-toggle" class="btn-primary consult-toggle"
-                            style="padding:14px 32px;font-size:1.05rem;"
-                            aria-expanded="false" aria-controls="consult-form">
-                        📝 填寫聯絡資訊取得詳細報價
-                    </button>
-                    <a href="https://line.me/ti/p/~coolbear761015"
-                       target="_blank" rel="noopener noreferrer" class="btn-line"
-                       style="padding:14px 32px;font-size:1.05rem;">
-                        💬 LINE 即時線上諮詢
-                    </a>
-                </div>
-
-                <div id="consult-form" class="consult-form" hidden>
-                    <iframe
-                        src="https://docs.google.com/forms/d/e/1FAIpQLSfjV5GQsv1JVAKNOVWI-VohrJqNv6ooqi84RsyaL-Zy3CPXiQ/viewform?embedded=true"
-                        title="沐光方寸空間工程房屋改造諮詢表單"
-                        width="100%"
-                        height="1100"
-                        frameborder="0"
-                        marginheight="0"
-                        marginwidth="0"
-                        loading="lazy"
-                        style="border:0;max-width:100%;background:#fff;">
-                        載入中…
-                    </iframe>
-                </div>
-
+            </div>
+            <div class="inquiry-actions" aria-label="選擇諮詢方式">
+                <button class="inquiry-button inquiry-button-primary" type="button" id="inquiry-form-toggle" aria-expanded="false" aria-controls="inquiry-form-panel" aria-describedby="inquiry-privacy" data-inquiry-toggle hidden>在本頁填寫諮詢表單</button>
+                <a class="inquiry-button inquiry-button-line" href="https://line.me/ti/p/~coolbear761015" target="_blank" rel="noopener noreferrer">透過 LINE 諮詢<span class="inquiry-visually-hidden">（在新分頁開啟）</span></a>
+            </div>
+            <p class="inquiry-privacy" id="inquiry-privacy">表單由 Google 表單提供。請勿填寫身分證字號、金融帳戶或門鎖密碼等與工程諮詢無關的資料。</p>
+            <p class="inquiry-fallback">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfjV5GQsv1JVAKNOVWI-VohrJqNv6ooqi84RsyaL-Zy3CPXiQ/viewform" target="_blank" rel="noopener noreferrer" data-inquiry-form-link>在新分頁開啟 Google 表單</a>
+            </p>
+            <div id="inquiry-form-panel" class="inquiry-form-panel" aria-labelledby="inquiry-form-heading" hidden>
+                <h3 id="inquiry-form-heading">工程諮詢表單</h3>
+                <div data-inquiry-embed></div>
             </div>
         </div>
     </section>
 
-    <footer>
-        <p>&copy; 沐光方寸空間工程 版權所有. All Rights Reserved.</p>
+    </main>
+
+    <footer class="site-footer">
+        <strong>沐光方寸空間工程</strong>
+        <p>室內裝修統包 · 老屋碳纖維結構補強</p>
+        <small>&copy; 沐光方寸空間工程</small>
     </footer>
 
     <script>
-        // 展開／收合網站內的諮詢表單
-        const consultToggle = document.getElementById('consult-form-toggle');
-        const consultForm = document.getElementById('consult-form');
-        if (consultToggle && consultForm) {
-            consultToggle.addEventListener('click', function() {
-                const willOpen = consultForm.hidden;
-                consultForm.hidden = !willOpen;
-                consultToggle.setAttribute('aria-expanded', String(willOpen));
-                consultToggle.textContent = willOpen ? '收合聯絡表單' : '📝 填寫聯絡資訊取得詳細報價';
-                if (willOpen) consultForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
-        }
-
         // 從私人管理後台讀取已上架影片；公開頁只保留一個主播放器，縮圖橫向切換。
         async function loadPublicVideos() {
             const gallery = document.getElementById('public-video-gallery');
