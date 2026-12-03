@@ -678,11 +678,15 @@
         <h2 id="site-services-title">從空間翻新，到結構補強</h2>
         <ul class="site-service-grid">
             <li><a href="#portfolio">
+                <img class="site-service-photo" src="https://muguang-admin.qazabc0938.workers.dev/api/public/media/source?path=index.files%2Fimage002.jpg"
+                     alt="" width="1024" height="572" loading="lazy" decoding="async">
                 <strong>室內裝修與統包</strong>
                 <p>老屋翻新、新宅改造，從格局、採光到收納與施工。</p>
                 <span class="site-service-arrow" aria-hidden="true">›</span>
             </a></li>
             <li><a href="#carbon-engineering">
+                <img class="site-service-photo" src="https://muguang-admin.qazabc0938.workers.dev/api/public/carbon/media/0ff7164c-692c-4861-92ce-bb9431cea04d/file"
+                     alt="" width="1477" height="1108" loading="lazy" decoding="async">
                 <strong>老屋碳纖維結構補強</strong>
                 <p>樓板、樑體及地面的補強服務。先了解施作範圍，再洽詢現場評估。</p>
                 <span class="site-service-arrow" aria-hidden="true">›</span>
@@ -996,11 +1000,11 @@
     <section id="video-showcase">
         <div class="section-header">
             <div class="sub-tag" style="color:var(--accent-color);font-weight:600;font-size:.85rem;">
-                REAL-TIME VIDEO TOUR
+                RENOVATION FILMS
             </div>
-            <h2>工程紀錄與完工導覽</h2>
+            <h2>裝修案例影片</h2>
             <p style="color:var(--text-muted);margin-top:8px;">
-                用影片看看施工現場，以及完工後的空間。
+                從住宅到店面，一起看看裝修完成後的空間。
             </p>
         </div>
         <div id="public-video-gallery" class="video-gallery-grid"
@@ -1245,7 +1249,9 @@
             const apiUrl = 'https://muguang-admin.qazabc0938.workers.dev/api/public/videos';
             const apiBase = 'https://muguang-admin.qazabc0938.workers.dev/api/public/videos/';
             const fallbackPoster = 'https://muguang-admin.qazabc0938.workers.dev/api/public/media/source?path=index.files%2Fimage006.jpg';
-            const allowedCategories = new Set(['客廳', '房間', '廚房']);
+            const homeCategories = new Set(['客廳', '房間', '廚房']);
+            const groupLabels = { all: '全部', home: '住宅裝修', shop: '店面裝修', work: '施工紀錄' };
+            const groupFor = video => video.category === '店面' ? 'shop' : homeCategories.has(video.category) ? 'home' : 'work';
 
             try {
                 const response = await fetch(apiUrl, {
@@ -1321,16 +1327,26 @@
                     return fallbackPoster;
                 };
 
+                const filters = document.createElement('div');
+                filters.className = 'video-category-filters';
+                filters.setAttribute('role', 'group');
+                filters.setAttribute('aria-label', '裝修影片類型');
+                const availableGroups = new Set(validVideos.map(groupFor));
+                const filterButtons = new Map();
                 const thumbnailButtons = [];
+                let currentIndex = -1;
                 const selectVideo = (video, selectedButton, autoPlay = false) => {
                     status.hidden = true;
+                    currentIndex = thumbnailButtons.indexOf(selectedButton);
                     player.pause();
                     player.removeAttribute('src');
                     player.load();
                     player.src = apiBase + encodeURIComponent(video.id) + '/file';
                     player.poster = posterFor(video);
+                    player.dataset.usesFallbackPoster = String(player.poster === fallbackPoster);
                     player.setAttribute('aria-label', video.title.trim());
-                    category.textContent = allowedCategories.has(video.category) ? video.category : '工程實況';
+                    const group = groupFor(video);
+                    category.textContent = groupLabels[group] + (group === 'home' ? ' · ' + video.category : '');
                     title.textContent = video.title.trim();
                     description.textContent = typeof video.description === 'string' ? video.description : '';
                     description.hidden = !description.textContent;
@@ -1361,7 +1377,7 @@
                     image.src = posterFor(video);
                     image.alt = '';
                     image.loading = index === 0 ? 'eager' : 'lazy';
-                    image.onerror = () => { image.src = fallbackPoster; };
+                    image.onerror = () => { image.onerror = null; image.src = fallbackPoster; };
                     const label = document.createElement('span');
                     label.textContent = video.title.trim();
                     button.append(image, label);
@@ -1369,6 +1385,31 @@
                     track.append(button);
                     thumbnailButtons.push(button);
                 });
+
+                const filterBy = group => {
+                    const matches = video => group === 'all' || groupFor(video) === group;
+                    filterButtons.forEach((button, key) => button.setAttribute('aria-pressed', String(key === group)));
+                    thumbnailButtons.forEach((button, index) => { button.hidden = !matches(validVideos[index]); });
+                    if (currentIndex < 0 || !matches(validVideos[currentIndex])) {
+                        const index = validVideos.findIndex(matches);
+                        if (index !== -1) selectVideo(validVideos[index], thumbnailButtons[index]);
+                    }
+                    picker.hidden = validVideos.filter(matches).length < 2;
+                    track.scrollLeft = 0;
+                    requestAnimationFrame(updateArrowState);
+                };
+                if (availableGroups.size > 1) {
+                    for (const group of Object.keys(groupLabels)) {
+                        if (group !== 'all' && !availableGroups.has(group)) continue;
+                        const button = document.createElement('button');
+                        button.type = 'button';
+                        button.textContent = groupLabels[group];
+                        button.addEventListener('click', () => filterBy(group));
+                        filterButtons.set(group, button);
+                        filters.append(button);
+                    }
+                    gallery.append(filters);
+                }
 
                 previous.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth * .8, behavior: 'smooth' }));
                 next.addEventListener('click', () => track.scrollBy({ left: track.clientWidth * .8, behavior: 'smooth' }));
@@ -1390,8 +1431,7 @@
                     status.hidden = false;
                 });
                 gallery.append(card, picker);
-                selectVideo(validVideos[0], thumbnailButtons[0]);
-                requestAnimationFrame(updateArrowState);
+                filterBy('all');
 
                 status.hidden = true;
                 gallery.setAttribute('aria-busy', 'false');
@@ -1545,7 +1585,7 @@
             applyTextBlock('text_advantages', document.getElementById('advantages'), '.section-header h2', '.section-header p');
             const videoPoster = block('video_poster');
             if (videoPoster && videoPoster.image_media_id && Number(videoPoster.is_visible) !== 0) {
-                document.querySelectorAll('#public-video-gallery video').forEach(player => { player.poster = mediaUrl(videoPoster.image_media_id); });
+                document.querySelectorAll('#public-video-gallery video[data-uses-fallback-poster="true"]').forEach(player => { player.poster = mediaUrl(videoPoster.image_media_id); });
             }
 
             const grid = document.querySelector('#portfolio .portfolio-grid');
@@ -1561,13 +1601,20 @@
                 };
                 publication.projects.forEach(project => {
                     if (!project || typeof project.id !== 'string' || typeof project.title !== 'string') return;
-                    const images = Array.isArray(project.images) ? [...project.images].sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0)) : [];
+                    const images = Array.isArray(project.images) ? project.images.filter(Boolean) : [];
+                    // The two legacy bedroom links point to byte-identical media.
+                    const legacyBedroomDuplicate = project.id === '05f8b7c9-e68c-4dc0-a58f-8dbc159f8d6b'
+                        && images.some(image => image.media_id === '3629956e-dad3-4d32-b2e1-aa55d55297ca');
+                    const imageList = images.filter(image => !legacyBedroomDuplicate
+                        || image.id !== '670b9542-66d0-4137-a339-426c35e10979'
+                        || image.media_id !== '23ee7f60-33f4-44e9-ba6c-e53fa2a84bd6')
+                        .sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0));
                     const slotTarget = project.portfolio_slot ? slotTargets[project.portfolio_slot] : null;
-                    if (slotTarget && images.length) {
+                    if (slotTarget && imageList.length) {
                         const targetCard = grid.querySelector('[data-portfolio-slot="' + project.portfolio_slot + '"]');
                         const targetThumbs = targetCard && targetCard.querySelector('.thumb-list');
                         if (targetThumbs) {
-                            images.forEach(image => {
+                            imageList.forEach(image => {
                                 const thumb = document.createElement('img');
                                 thumb.src = mediaUrl(image.media_id);
                                 thumb.alt = project.title;
@@ -1583,7 +1630,7 @@
                     }
                     const card = document.createElement('article');
                     card.className = 'portfolio-card';
-                    const cover = images.find(image => Number(image.is_cover) === 1) || images[0];
+                    const cover = imageList.find(image => Number(image.is_cover) === 1) || imageList[0];
                     if (cover) {
                         const mainId = 'published-main-' + project.id;
                         const titleId = 'published-title-' + project.id;
@@ -1604,10 +1651,10 @@
                         overlay.textContent = '🔍 點擊放大觀看細節';
                         imageContainer.append(overlay);
                         card.append(imageContainer);
-                        if (images.length > 1) {
+                        if (imageList.length > 1) {
                             const thumbs = document.createElement('div');
                             thumbs.className = 'thumb-list';
-                            images.forEach((image, index) => {
+                            imageList.forEach((image, index) => {
                                 const thumb = document.createElement('img');
                                 thumb.src = mediaUrl(image.media_id);
                                 thumb.alt = image.alt_text || (project.title + ' 視角 ' + (index + 1));
