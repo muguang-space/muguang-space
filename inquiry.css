@@ -124,3 +124,6 @@
     .mg-inquiry .inquiry-field-grid { grid-template-columns: minmax(0, 1fr); }
     .mg-inquiry .inquiry-submit { width: 100%; }
 }
+
+.site-footer .footer-consult-phone { color: inherit; text-decoration: underline; text-underline-offset: .22em; }
+.site-footer .footer-consult-phone:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
