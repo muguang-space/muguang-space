@@ -1,0 +1,29 @@
+name: Validate consultation browser flow
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "inquiry.js"
+      - "scripts/check-inquiry-browser.mjs"
+      - ".github/workflows/inquiry-browser.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: inquiry-browser-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned browser test driver
+        run: npm install --prefix "$RUNNER_TEMP/inquiry-test" --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright-core@1.58.2
+      - name: Exercise the real Turnstile test widget with isolated submission
+        run: |
+          export PLAYWRIGHT_CORE_ENTRY="$RUNNER_TEMP/inquiry-test/node_modules/playwright-core/index.mjs"
+          node scripts/check-inquiry-browser.mjs

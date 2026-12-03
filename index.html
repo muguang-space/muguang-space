@@ -1144,14 +1144,6 @@
                     <p class="inquiry-kicker">沐光方寸空間工程 <span aria-hidden="true"> / </span> 預約諮詢</p>
                     <h2 id="inquiry-title">先聊聊您的工程需求</h2>
                     <p class="inquiry-lead">不論是老屋翻新、新宅裝修，還是碳纖維結構補強，都可以先說明案場的現況與想處理的問題，作為後續討論的起點。</p>
-                    <fieldset class="inquiry-services" data-inquiry-services aria-describedby="inquiry-service-status">
-                        <legend>您想諮詢哪項工程？</legend>
-                        <div class="inquiry-service-options">
-                            <label><input type="radio" name="inquiry-service" value="interior"> 室內裝修</label>
-                            <label><input type="radio" name="inquiry-service" value="carbon"> 碳纖維結構補強</label>
-                        </div>
-                        <p class="inquiry-service-status" id="inquiry-service-status" data-inquiry-service-status role="status">兩項服務都可使用下方的表單或 LINE，請在需求說明中註明。</p>
-                    </fieldset>
                     <dl class="inquiry-contact-info">
                         <div>
                             <dt>聯絡時間</dt>
@@ -1181,14 +1173,56 @@
                 <a class="inquiry-button inquiry-button-line" href="https://line.me/ti/p/~coolbear761015" target="_blank" rel="noopener noreferrer">透過 LINE 諮詢<span class="inquiry-visually-hidden">（在新分頁開啟）</span></a>
                 <a class="inquiry-button inquiry-button-line" href="tel:+886903395666">電話諮詢｜劉先生 0903-395-666</a>
             </div>
-            <p class="inquiry-privacy" id="inquiry-privacy">表單由 Google 表單提供。請勿填寫身分證字號、金融帳戶或門鎖密碼等與工程諮詢無關的資料。</p>
-            <p class="inquiry-fallback">
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfjV5GQsv1JVAKNOVWI-VohrJqNv6ooqi84RsyaL-Zy3CPXiQ/viewform" target="_blank" rel="noopener noreferrer" data-inquiry-form-link>在新分頁開啟 Google 表單</a>
-            </p>
-            <div id="inquiry-form-panel" class="inquiry-form-panel" aria-labelledby="inquiry-form-heading" hidden>
-                <h3 id="inquiry-form-heading">工程諮詢表單</h3>
-                <div data-inquiry-embed></div>
-            </div>
+            <p class="inquiry-privacy" id="inquiry-privacy">請勿填寫詳細門牌、身分證字號、金融帳戶或門鎖密碼。送出後，諮詢資料會轉存至原 Google 表單，以便聯繫及了解工程需求。</p>
+            <noscript><p class="inquiry-privacy">目前無法在這裡填寫表單，請使用上方「透過 LINE 諮詢」。</p></noscript>
+            <section id="inquiry-form-panel" class="inquiry-form-panel" aria-labelledby="inquiry-form-heading" hidden>
+                <p class="inquiry-kicker">沐光方寸空間工程</p>
+                <h3 id="inquiry-form-heading" tabindex="-1">工程諮詢表單</h3>
+                <p class="inquiry-form-intro">填寫以下資料，讓我們知道您想處理的工程。所有欄位皆為必填。</p>
+                <form id="inquiry-native-form" method="post" aria-describedby="inquiry-privacy">
+                    <fieldset class="inquiry-fields" data-inquiry-fields>
+                        <legend class="inquiry-visually-hidden">諮詢資料</legend>
+                        <fieldset class="inquiry-services">
+                            <legend>工程類型</legend>
+                            <div class="inquiry-service-options">
+                                <label><input type="radio" name="service" value="interior" required> 室內裝修</label>
+                                <label><input type="radio" name="service" value="carbon" required> 碳纖維結構補強</label>
+                            </div>
+                        </fieldset>
+                        <div class="inquiry-field-grid">
+                            <label class="inquiry-field">姓名
+                                <input name="name" type="text" autocomplete="name" maxlength="80" required>
+                            </label>
+                            <label class="inquiry-field">聯絡電話
+                                <input name="phone" type="tel" autocomplete="tel" maxlength="30" required aria-describedby="inquiry-phone-note">
+                                <span class="inquiry-field-note" id="inquiry-phone-note">請填可聯繫您的電話，含 8 至 15 位數字。</span>
+                            </label>
+                            <label class="inquiry-field">案場區域
+                                <input name="area" type="text" maxlength="120" placeholder="例如：桃園市楊梅區" required aria-describedby="inquiry-area-note">
+                                <span class="inquiry-field-note" id="inquiry-area-note">請填縣市及行政區，不用填寫詳細門牌。</span>
+                            </label>
+                            <label class="inquiry-field">預算區間
+                                <select name="budget" required>
+                                    <option value="">請選擇預算區間</option>
+                                    <option value="10萬~50萬">10萬~50萬</option>
+                                    <option value="50萬~100萬">50萬~100萬</option>
+                                    <option value="100萬~200萬">100萬~200萬</option>
+                                </select>
+                            </label>
+                        </div>
+                        <label class="inquiry-field">需求說明
+                            <textarea name="details" maxlength="1500" rows="5" placeholder="例如：希望改善哪個空間、目前遇到的問題或預計施工時間。" required></textarea>
+                        </label>
+                    </fieldset>
+                    <div class="inquiry-check" aria-label="安全驗證">
+                        <div data-inquiry-turnstile></div>
+                        <p class="inquiry-field-note" role="status" data-inquiry-check-status></p>
+                        <button class="inquiry-button inquiry-button-line" type="button" data-inquiry-check-retry hidden>重新載入安全驗證</button>
+                    </div>
+                    <button class="inquiry-button inquiry-button-primary inquiry-submit" type="submit" disabled data-inquiry-submit>送出諮詢</button>
+                    <p class="inquiry-result" data-inquiry-result role="status" aria-atomic="true"></p>
+                </form>
+            </section>
         </div>
     </section>
 
