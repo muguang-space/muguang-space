@@ -184,3 +184,36 @@ main > section[id] { scroll-margin-top: 100px; }
 @media (max-width: 600px) {
   .video-card-info { min-height: 0; padding: 14px 15px 17px; }
 }
+
+/* Keep the hero image intact; add one compact route to the shop service. */
+.hero .hero-shop-link {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+  margin-top: 8px; color: #fff; font-size: .93rem; font-weight: 700;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+  text-shadow: 0 1px 4px #20281e;
+}
+.shop-service { max-width: 1200px; padding-block: clamp(17px, 3.3vw, 35px) 0; }
+.shop-service-panel {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
+  gap: 17px clamp(22px, 6vw, 80px); background: var(--site-mist);
+  border: 1px solid var(--site-line); border-radius: 13px;
+  padding: clamp(19px, 3.3vw, 34px);
+}
+.shop-service-panel h2 {
+  font: 700 clamp(1.5rem, 3vw, 2.03rem)/1.35 'Noto Serif TC', serif;
+  color: var(--site-ink); margin: 0 0 7px;
+}
+.shop-service-panel p { line-height: 1.75; max-width: 42em; color: var(--site-ink); }
+.shop-service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.shop-service-actions a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-size: .91rem; font-weight: 700; color: var(--site-olive-dark);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.shop-service-actions a:first-child {
+  background: var(--site-olive-dark); border-radius: 8px; color: #fff;
+  padding-inline: 13px; text-decoration: none;
+}
+@media (max-width: 720px) {
+  .shop-service-panel { grid-template-columns: 1fr; gap: 9px; }
+}
