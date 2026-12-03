@@ -65,4 +65,4 @@
 }
 .case-tile .case-shop-description { display: block; font-size: .92rem; color: var(--text-muted); margin-top: .5rem; }
 
-#case-stories[hidden], #case-stories [hidden], [data-case-stories-jump][hidden] { display: none; }
+#case-stories[hidden], #case-stories [hidden], #portfolio [data-case-stories-jump][hidden] { display: none; }
