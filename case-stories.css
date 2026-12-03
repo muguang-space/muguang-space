@@ -1,0 +1,68 @@
+#case-stories {
+  padding-block: clamp(34px, 6vw, 72px);
+  border-top: 1px solid var(--site-line);
+}
+#case-stories .section-header { margin-bottom: 25px; }
+#case-stories .section-header p { color: var(--text-muted); margin-top: 8px; }
+.case-directory-title {
+  color: var(--site-ink); font: 700 clamp(1.22rem, 3vw, 1.63rem)/1.4 'Noto Serif TC', serif;
+  margin-bottom: 14px;
+}
+.case-directory-title [aria-hidden] { color: var(--site-olive); font-size: .84em; margin-left: 4px; }
+.case-directory + .case-directory { margin-top: clamp(26px, 5vw, 50px); }
+.case-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; list-style: none; }
+.case-grid li { min-width: 0; }
+.case-tile {
+  height: 100%; display: grid; align-content: start; background: #fff; overflow: hidden;
+  border: 1px solid var(--site-line); border-radius: 12px; color: var(--site-ink);
+}
+.case-tile:hover { border-color: var(--site-olive); }
+.case-tile img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--site-mist); }
+.case-tile > span { padding: .85rem 1rem 1rem; }
+.case-tile small, .case-story .site-section-label { color: var(--site-olive); font-size: .83rem; }
+.case-tile strong { display: block; font-size: 1.12rem; line-height: 1.4; }
+.case-tile .case-tile-link { display: block; margin-top: .55rem; font-weight: 600; color: var(--site-olive-dark); }
+.case-stories-detail { margin-top: clamp(32px, 6vw, 69px); display: grid; gap: 13px; }
+.case-story {
+  scroll-margin-top: 112px; border: 1px solid var(--site-line); background: #fff; border-radius: 12px;
+}
+.case-story summary { cursor: pointer; padding: 12px 16px; color: var(--site-ink); }
+.case-story summary:hover { background: var(--site-mist); border-radius: 12px; }
+.case-story summary strong { display: inline; font-size: 1.08rem; }
+.case-story summary small { margin-left: 8px; color: var(--text-muted); }
+.case-story-panel { padding: 0 clamp(12px, 3vw, 23px) 19px; }
+.case-story-panel > p { color: var(--text-muted); margin: .4rem 0 .9rem; }
+.case-story figcaption { color: var(--site-ink); padding: .65rem .75rem; }
+.case-stage { font-weight: 700; }
+.case-viewer img {
+  display: block; width: 100%; height: clamp(220px, 49vw, 510px); object-fit: contain;
+  background: #e9e9df; border-radius: 8px;
+}
+.case-thumbs { display: flex; flex-wrap: nowrap; overflow: auto; gap: 8px; list-style: none; padding: 4px 4px 9px; }
+.case-thumbs button {
+  display: block; cursor: pointer; width: 84px; padding: 2px; border: 2px solid transparent;
+  border-radius: 7px; background: var(--site-mist); color: var(--site-ink);
+}
+.case-thumbs button[aria-pressed="true"] { border-color: var(--site-olive-dark); }
+.case-thumbs img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.case-thumbs span { display: block; font-size: .72rem; padding: .15rem 0; }
+.case-static { display: flex; flex-wrap: wrap; gap: 0 12px; list-style: none; }
+.case-static a { text-decoration: underline; text-underline-offset: 3px; }
+.case-thumbs[hidden], .case-static[hidden] { display: none; }
+@media (max-width: 850px) { .case-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 470px) { .case-grid { grid-template-columns: minmax(0,1fr); } }
+.case-stories-detail { grid-template-columns: minmax(0, 1fr); }
+.case-story, .case-story-panel, .case-viewer { min-width: 0; }
+@media (min-width: 700px) {
+  #shop-stories + .case-grid { grid-template-columns: minmax(0, 1fr); }
+  #shop-stories + .case-grid .case-tile {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center; background: var(--site-mist);
+  }
+  #shop-stories + .case-grid .case-tile img { max-height: 250px; }
+  #shop-stories + .case-grid .case-tile > span { padding: 1rem clamp(17px, 5vw, 52px); }
+  #shop-stories + .case-grid .case-tile strong { font-size: 1.4rem; }
+}
+.case-tile .case-shop-description { display: block; font-size: .92rem; color: var(--text-muted); margin-top: .5rem; }
+
+#case-stories[hidden], #case-stories [hidden], #portfolio [data-case-stories-jump][hidden] { display: none; }
