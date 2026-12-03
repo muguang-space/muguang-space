@@ -638,8 +638,10 @@
     </style>
     <link rel="stylesheet" href="./carbon-engineering.css">
     <link rel="stylesheet" href="./site-refresh.css">
+    <link rel="stylesheet" href="./case-stories.css">
     <link rel="stylesheet" href="./inquiry.css">
     <script src="./inquiry.js" defer></script>
+    <script src="./case-stories.js" defer></script>
     <script src="./carbon-engineering.js" defer></script>
 </head>
 
@@ -700,6 +702,7 @@
                 點擊縮圖可切換不同拍攝角度與介紹，點擊大圖可放大觀看高清細節與專屬說明。
             </p>
             <a class="inquiry-section-jump" href="#contact" data-inquiry-type="interior">諮詢室內裝修</a>
+            <a class="inquiry-section-jump" href="#case-stories" data-case-stories-jump hidden>看完整住宅與店面案例</a>
         </div>
 
         <div class="portfolio-grid">
@@ -922,6 +925,23 @@
             </div>
         </div>
 
+    </section>
+
+    <section id="case-stories" aria-labelledby="case-stories-title" hidden>
+        <div class="section-header">
+            <span class="site-section-label">Case Stories</span>
+            <h2 id="case-stories-title">裝修實錄</h2>
+            <p>從原有空間到施工與完工細節，點入各案看實際工程照片。</p>
+        </div>
+        <div class="case-directory" data-residential-cases aria-labelledby="home-stories" hidden>
+            <h3 class="case-directory-title" id="home-stories">住宅案例</h3>
+            <ul class="case-grid"></ul>
+        </div>
+        <div class="case-directory" data-shop-cases aria-labelledby="shop-stories" hidden>
+            <h3 class="case-directory-title" id="shop-stories">店面案例</h3>
+            <ul class="case-grid"></ul>
+        </div>
+        <div class="case-stories-detail" aria-label="各案場工程照片"></div>
     </section>
 
     <section class="carbon-section" id="carbon-engineering" aria-labelledby="carbon-title">
