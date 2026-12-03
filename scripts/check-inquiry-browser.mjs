@@ -50,8 +50,13 @@ try {
   });
   page.on('response', response => {
     const url = new URL(response.url());
-    if (url.hostname === checkHost && url.pathname === '/turnstile/v0/api.js') {
-      scriptResponses.push(response.status());
+    if (url.hostname === checkHost && response.request().resourceType() === 'script') {
+      let first = response.request();
+      while (first.redirectedFrom()) first = first.redirectedFrom();
+      const entry = new URL(first.url());
+      if (entry.hostname === checkHost && entry.pathname === '/turnstile/v0/api.js') {
+        scriptResponses.push(response.status());
+      }
     }
   });
   await page.route('**/*', async route => {
@@ -84,7 +89,10 @@ try {
       state: await status.textContent(), turnstileScriptHTTP: scriptResponses, turnstileRequestFailures: cfFailures,
     }));
   }
-  assert(scriptResponses.some(code => code >= 200 && code < 300), 'Actual Cloudflare script must load');
+  // The public loader can redirect to a versioned Cloudflare script URL.
+  assert(scriptResponses.some(code => code >= 200 && code < 300),
+    'Actual Cloudflare script must load; response chain: ' + JSON.stringify(scriptResponses));
+  assert.equal(await status.textContent(), '安全驗證已完成。');
   await page.locator('[name="name"]').fill('【測試】網站站內表單');
   await page.locator('[name="phone"]').fill('0000000000');
   await page.locator('[name="area"]').fill('台中市大里區');
