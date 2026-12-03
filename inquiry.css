@@ -49,3 +49,58 @@
 @media (max-width: 400px) {
     .mg-inquiry .inquiry-actions > * { width: 100%; }
 }
+
+/* Service choice gives both consultation paths the same readable next step. */
+#portfolio .inquiry-section-jump {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 14px;
+    padding: 7px 16px;
+    border: 1px solid var(--site-olive-dark, #2e432c);
+    border-radius: 7px;
+    color: var(--site-olive-dark, #2e432c);
+    font-weight: 700;
+}
+#portfolio .inquiry-section-jump:hover { background: #edf0e5; }
+.mg-inquiry .inquiry-services {
+    min-width: 0;
+    margin: 21px 0 20px;
+    padding: 0;
+    border: 0;
+}
+.mg-inquiry .inquiry-services legend {
+    margin-bottom: 7px;
+    font-size: 1rem;
+    color: #29322a;
+    font-weight: 700;
+}
+.mg-inquiry .inquiry-service-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.mg-inquiry .inquiry-service-options label {
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
+    min-height: 44px;
+    padding: 7px 12px;
+    border: 1px solid #a7ae9a;
+    border-radius: 7px;
+    background: #fffdf7;
+    color: #2e432c;
+    font-size: .92rem;
+    cursor: pointer;
+}
+.mg-inquiry .inquiry-service-options label:has(input:checked) {
+    background: #e8ecde;
+    border-color: #42583b;
+    font-weight: 700;
+}
+.mg-inquiry .inquiry-service-options input { accent-color: #42583b; }
+.mg-inquiry .inquiry-service-status {
+    margin-top: 8px;
+    color: #485745;
+    font-size: .88rem;
+}

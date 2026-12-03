@@ -699,6 +699,7 @@
             <p style="color:var(--text-muted);margin-top:8px;">
                 點擊縮圖可切換不同拍攝角度與介紹，點擊大圖可放大觀看高清細節與專屬說明。
             </p>
+            <a class="inquiry-section-jump" href="#contact" data-inquiry-type="interior">諮詢室內裝修</a>
         </div>
 
         <div class="portfolio-grid">
@@ -930,7 +931,7 @@
                 <h2 id="carbon-title">老屋碳纖維結構補強</h2>
                 <p>碳纖維工程可依案場條件用於樓板、樑體等部位。本區呈現服務項目與實際施工紀錄，讓您了解不同工程的施作範圍。</p>
                 <p class="carbon-note">個別案場是否適用及施作範圍，須由合格專業人員依現場條件評估。施工照片和影片僅供案例參考，不代表結構安全認定。</p>
-                <a class="btn-primary carbon-consult" href="#contact">諮詢碳纖維工程</a>
+                <a class="btn-primary carbon-consult" href="#contact" data-inquiry-type="carbon">諮詢碳纖維工程</a>
             </div>
 
             <ul class="carbon-services" aria-label="施工項目">
@@ -1123,6 +1124,14 @@
                     <p class="inquiry-kicker">沐光方寸空間工程 <span aria-hidden="true"> / </span> 預約諮詢</p>
                     <h2 id="inquiry-title">先聊聊您的工程需求</h2>
                     <p class="inquiry-lead">不論是老屋翻新、新宅裝修，還是碳纖維結構補強，都可以先說明案場的現況與想處理的問題，作為後續討論的起點。</p>
+                    <fieldset class="inquiry-services" data-inquiry-services aria-describedby="inquiry-service-status">
+                        <legend>您想諮詢哪項工程？</legend>
+                        <div class="inquiry-service-options">
+                            <label><input type="radio" name="inquiry-service" value="interior"> 室內裝修</label>
+                            <label><input type="radio" name="inquiry-service" value="carbon"> 碳纖維結構補強</label>
+                        </div>
+                        <p class="inquiry-service-status" id="inquiry-service-status" data-inquiry-service-status role="status">兩項服務都可使用下方的表單或 LINE，請在需求說明中註明。</p>
+                    </fieldset>
                     <dl class="inquiry-contact-info">
                         <div>
                             <dt>聯絡時間</dt>
