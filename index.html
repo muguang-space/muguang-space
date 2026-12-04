@@ -704,7 +704,7 @@
         <div class="shop-service-panel">
             <div>
                 <h2 id="shop-service-title">店面裝修</h2>
-                <p>開新店，或想翻新正在營業的店面？我們會先了解店型、客人怎麼走、店員怎麼工作，再一起確認門面、店內動線和照明，從規劃到現場施工。</p>
+                <p id="shop-service-intro">開新店，或想翻新正在營業的店面？我們會先了解店型、客人怎麼走、店員怎麼工作，再一起確認門面、店內動線和照明，從規劃到現場施工。</p>
             </div>
             <div class="shop-service-actions">
                 <a href="#contact" data-inquiry-type="interior">諮詢店面裝修</a>
@@ -1569,6 +1569,16 @@
                 if (title && item.title) setLines(title, item.title);
                 if (body && typeof item.body === 'string') body.textContent = item.body;
             };
+
+            // Missing or unusable data deliberately preserves the approved static introduction.
+            const shop = block('text_shop_service');
+            if (shop && Number(shop.is_visible) === 1 &&
+                typeof shop.title === 'string' && shop.title.trim() && shop.title.length <= 60 &&
+                typeof shop.body === 'string' && shop.body.trim() && shop.body.length <= 600 &&
+                !/設計|设计/.test(shop.title + shop.body)) {
+                setLines(document.getElementById('shop-service-title'), shop.title);
+                setLines(document.getElementById('shop-service-intro'), shop.body);
+            }
 
             const hero = document.querySelector('.hero');
             applyTextBlock('text_home_hero', hero, 'h1', ':scope > p');
